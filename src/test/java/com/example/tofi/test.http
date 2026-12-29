@@ -1,0 +1,81 @@
+POST http://localhost:8080/auth/register
+Content-Type: application/json
+
+{
+  "full_name": "Johnhhhh Doe",
+  "email": "oleg.krivenkov.2002@gmail.com",
+  "phone_number": "123-456-7890",
+  "is_enabled": true,
+  "two_factor_auth": true,
+  "password": "oleg"
+}
+
+###
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+"login": "oleg.krivenkov.spam@gmail.com",
+"password": "oleg"
+}
+
+###
+GET http://localhost:8080/api/users/19/accounts
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJmdWxsX25hbWUiOiJKb2huaGhoaCBEb2UiLCJ1c2VyX2lkIjo0LCJ0eXAiOiJKV1QiLCJlbWFpbCI6Im9sZWcua3JpdmVua292LnNwYW1AZ21haWwuY29tIiwiYXV0aG9yaXRpZXMiOlt7ImF1dGhvcml0eSI6IkNMSUVOVF9QUklWSUxFR0UifV0sInR3b19mYWN0b3IiOmZhbHNlLCJzdWIiOiJLUklWIiwiaXNzIjoiS1JJVkJBTksiLCJleHAiOjE3MDE5NTE4NjR9.2FwO4NKTZv_Att_WQESV5NsBi562O4PUmVHJCobmLMS5waxJhTNr5SS0bstL1Dvee0ZqqL8pOHFog_aPriQxcA
+
+###
+POST http://localhost:8080/api/auth/confirm_otp
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJ1c2VyX2lkIjo0LCJ0eXAiOiJKV1QiLCJlbWFpbCI6Im9sZWcua3JpdmVua292LnNwYW1AZ21haWwuY29tIiwiYXV0aG9yaXRpZXMiOlt7ImF1dGhvcml0eSI6IkNPTkZJUk1fT1RQIn1dLCJ0d29fZmFjdG9yIjp0cnVlLCJzdWIiOiJRUCIsImlzcyI6IlFBWkFRUEFZIiwiZXhwIjoxNzAxNTI5NjM2fQ.6QGM9vQPJfZEfH8qVwApH25Y5OYvR2Oq7BxwGzILDer6UEPWbaAc948HWcZnPu0l7vl7UW2Kht923pAugyY8Pg
+Content-Type: application/json
+
+{
+  "otp_code": 275956
+}
+
+###
+POST http://localhost:8080/api/users/1/accounts
+Content-Type: application/json
+Authorization: eyJhbGciOiJIUzUxMiJ9.eyJ1c2VyX2lkIjo0LCJ0eXAiOiJKV1QiLCJlbWFpbCI6IiIsImF1dGhvcml0aWVzIjpbXSwidHdvX2ZhY3RvciI6ZmFsc2UsInN1YiI6IlFQIiwiaXNzIjoiUUFaQVFQQVkiLCJleHAiOjE3MDE1Mjk2NjZ9.hPljBHr32mwW-GMOI-a7j6Mk5ZEqpkUAh5u2tUvOFLkuhLia2QGYyLtRP-ajf8xNZ06oAcF90-EVnJ7TSegJeA
+
+{
+  "currency": "USD",
+  "name": "Account 1"
+}
+
+###
+POST http://localhost:8080/api/users/4/credit
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJmdWxsX25hbWUiOiJKb2huaGhoaCBEb2UiLCJ1c2VyX2lkIjo0LCJ0eXAiOiJKV1QiLCJlbWFpbCI6Im9sZWcua3JpdmVua292LnNwYW1AZ21haWwuY29tIiwiYXV0aG9yaXRpZXMiOlt7ImF1dGhvcml0eSI6Ik9QRVJBVE9SX1BSSVZJTEVHRSJ9XSwidHdvX2ZhY3RvciI6ZmFsc2UsInN1YiI6IktSSVYiLCJpc3MiOiJLUklWQkFOSyIsImV4cCI6MTcwMjAzNzUyM30.Snl7qU1FoJXLzYv_PWdl9MYr1QhPgH0fQvrEA1V1zt_wk_7H62NfOadHAEpTzEHIC8zKLDitxcwyDxlgum_6FQ
+
+{
+  "account_id": 1,
+  "term": "MONTH_3",
+  "payment_type": "AUTO",
+  "amount_given": 5000.0,
+  "is_notification_enabled": false,
+  "email": "oleg.krivenkov.spam@gmail.com"
+}
+
+###
+POST http://localhost:8080/api/users/4/credit/23/pay
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJmdWxsX25hbWUiOiJKb2huaGhoaCBEb2UiLCJ1c2VyX2lkIjo0LCJ0eXAiOiJKV1QiLCJlbWFpbCI6Im9sZWcua3JpdmVua292LnNwYW1AZ21haWwuY29tIiwiYXV0aG9yaXRpZXMiOlt7ImF1dGhvcml0eSI6IkNMSUVOVF9QUklWSUxFR0UifV0sInR3b19mYWN0b3IiOmZhbHNlLCJzdWIiOiJLUklWIiwiaXNzIjoiS1JJVkJBTksiLCJleHAiOjE3MDE5Nzk5Nzh9.SXCJGFpo-13XaMhCjXWFONJe8OPBVvQps6YgVV-6QANooxflP4QItnPtYFBhckcq89HljJr0KC3j2eTgBL1yaA
+
+{
+ "sum_to_pay": 1694.52
+}
+
+
+
+###
+DELETE localhost:8080/api/users/4/credit/27
+
+###
+POST http://localhost:8080/api/users/2/accounts
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJ1c2VyX2lkIjo0LCJ0eXAiOiJKV1QiLCJlbWFpbCI6Im9sZWcua3JpdmVua292LnNwYW1AZ21haWwuY29tIiwiYXV0aG9yaXRpZXMiOlt7ImF1dGhvcml0eSI6IkNPTkZJUk1fT1RQIn1dLCJ0d29fZmFjdG9yIjp0cnVlLCJzdWIiOiJRUCIsImlzcyI6IlFBWkFRUEFZIiwiZXhwIjoxNzAxNjA2NzU0fQ.WbTICyV_Pej59dQTyI6v7eiY4V2T8EjmlCBrhEG0xLJJ-nBqWqMy5jVI-s9xPbFoci4xsyRaD9x627HP0-mVYA
+
+{
+  "name": "account",
+  "currency": "BYN"
+}
